@@ -18,7 +18,7 @@ Shared Renovate preset for TurboCheetah repos. Repos adopt it with:
   - Repos that want a human on these PRs, or that lack meaningful CI, should set `"lockFileMaintenance": { "automerge": false }`.
 - Direct major bumps never automerge — they always need a human. Lock file maintenance (above) is the exception: it can carry indirect major bumps and still automerges.
 - Runs on Sundays before noon, labels PRs `Meta: Dependencies`, pins GitHub Action digests, and enables vulnerability alerts.
-- Releases published just before a scheduled run are eligible for updates, including indirect dependencies selected during lockfile maintenance.
+- For npm dependencies with a `pnpm-lock.yaml`, wait one day before proposing updates to match pnpm's default release age. This doesn't delay GitHub Actions digests or other lockfile formats. Renovate handles vulnerability alerts separately. The package manager still controls transitive versions during lockfile generation.
 
 ## Per-repo overrides
 
